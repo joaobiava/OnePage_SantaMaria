@@ -36,15 +36,22 @@ export default function Colaboradores() {
   const filtrados = useMemo(() => {
     const termo = normalizar(busca)
     return colaboradores.filter((c) => {
-      if (status === 'ativos' && !c.ativo) return false
-      if (status === 'inativos' && c.ativo) return false
-      if (area && c.area !== area) return false
-      if (unidade && c.unidade !== unidade) return false
-      if (de && c.dataAdmissao < de) return false
-      if (ate && c.dataAdmissao > ate) return false
+      if (status === 'ativos' && !c.ativo) 
+        return false
+      if (status === 'inativos' && c.ativo) 
+        return false
+      if (area && c.area !== area) 
+        return false
+      if (unidade && c.unidade !== unidade) 
+        return false
+      if (de && c.dataAdmissao < de) 
+        return false
+      if (ate && c.dataAdmissao > ate) 
+        return false
       if (termo) {
         const alvo = normalizar(`${c.nome} ${c.cargo} ${c.email} ${c.matricula}`)
-        if (!alvo.includes(termo)) return false
+        if (!alvo.includes(termo)) 
+          return false
       }
       return true
     })
@@ -109,13 +116,15 @@ export default function Colaboradores() {
               </select>
             </label>
 
-            <label>Admitido de
-              <input type="date" value={de} onChange={mudar(setDe)} />
-            </label>
+            <div className='filtro-periodo'>
+              <label>Admitido de
+                <input type="date" value={de} onChange={mudar(setDe)} />
+              </label>
 
-            <label>Admitido até
-              <input type="date" value={ate} onChange={mudar(setAte)} />
-            </label>
+              <label>Admitido até
+                <input type="date" value={ate} onChange={mudar(setAte)} />
+              </label>
+            </div>
 
             <button className="btn-limpar" onClick={limpar}>Limpar</button>
           </section>
@@ -130,6 +139,7 @@ export default function Colaboradores() {
                 <Link to={`/colaborador/${c.id}`} className="item">
                   <div className="item-principal">
                     <strong>{c.nome}</strong>
+                    <span>{c.email ? c.email : 'Não possui email'}</span>
                     <span>{c.cargo || '—'}</span>
                   </div>
                   <div className="item-info">

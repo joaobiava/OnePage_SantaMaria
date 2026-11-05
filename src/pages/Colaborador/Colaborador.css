@@ -1,0 +1,307 @@
+.colab-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 40px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.colab-aviso {
+    padding: 40px;
+}
+
+.voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+    text-decoration: none;
+    width: fit-content;
+}
+
+.voltar:hover {
+    text-decoration: underline;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 20px 24px;
+}
+
+.card h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+}
+
+/* perfil */
+.perfil {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+.perfil-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.perfil h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.perfil p {
+    margin: 6px 0 2px;
+    font-size: 18px;
+}
+
+.perfil small {
+    color: var(--muted);
+}
+
+.perfil-admissao {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    text-align: right;
+}
+
+.perfil-admissao strong {
+    font-size: 24px;
+}
+
+.perfil-admissao .tag {
+    margin-top: 8px;
+}
+
+/* abas */
+.abas {
+    display: flex;
+    gap: 36px;
+    border-bottom: 2px solid var(--text);
+    overflow-x: auto;
+}
+
+.aba {
+    background: none;
+    border: none;
+    font: inherit;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 8px 0 10px;
+    white-space: nowrap;
+    margin-bottom: -2px;
+    border-bottom: 5px solid transparent;
+}
+
+.aba--ativa {
+    font-weight: 700;
+    border-bottom-color: var(--accent);
+}
+
+/* grade de cards */
+.grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+.card--largo {
+    grid-column: 1 / -1;
+}
+
+.sem-dados {
+    color: var(--muted);
+    margin: 0;
+}
+
+/* dados cadastrais */
+.dados {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px 20px;
+    margin: 0;
+}
+
+.dados dt {
+    color: var(--muted);
+}
+
+.dados dd {
+    margin: 0;
+    word-break: break-word;
+}
+
+/* notas */
+.ciclo-nome {
+    margin: 0 0 12px;
+    color: var(--muted);
+}
+
+.notas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.nota {
+    background: var(--gray, #d9d9d9);
+    padding: 12px 20px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 120px;
+}
+
+.nota span {
+    font-size: 14px;
+}
+
+.nota strong {
+    font-size: 36px;
+    line-height: 1.2;
+}
+
+.nota small {
+    color: var(--muted);
+}
+
+.nine-resumo {
+    margin: 16px 0 0;
+}
+
+.contexto {
+    margin: 16px 0 0;
+    color: var(--muted);
+}
+
+/* seletor de ciclo */
+.seletor {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    margin-bottom: 16px;
+    width: fit-content;
+}
+
+.seletor select {
+    font: inherit;
+    padding: 8px 10px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    background: #fff;
+}
+
+/* tabela */
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela th,
+.tabela td {
+    text-align: left;
+    padding: 10px 8px;
+    border-bottom: 1px solid #e3e3e3;
+}
+
+.tabela th {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* competências */
+.competencias,
+.recebidas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.competencia-topo {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.barra {
+    height: 10px;
+    background: #e5e5e5;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.barra-preenchida {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+}
+
+.recebidas li {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+/* textos longos (observações e PDI): respeita as quebras de linha */
+.texto-longo {
+    white-space: pre-wrap;
+    line-height: 1.5;
+    margin: 12px 0 0;
+}
+
+.tag {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.tag--ativo {
+    background: #d9f2e1;
+    color: #1e7a3c;
+}
+
+.tag--inativo {
+    background: #eee;
+    color: #777;
+}
+
+.tag--info {
+    background: #e6e9fc;
+    color: var(--accent);
+    margin-left: 8px;
+}
+
+@media (max-width: 900px) {
+    .colab-page {
+        padding: 16px;
+    }
+
+    .perfil {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .perfil-admissao {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    .grade {
+        grid-template-columns: 1fr;
+    }
+}

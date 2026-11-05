@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { lerColaboradores } from '../utils/lerColaboradores'
-import arquivoUrl from '../data/avd.xlsx?url'
+import arquivoUrl from '../../dados/avd.xlsx?url'
 
 const ColaboradoresContext = createContext()
 
