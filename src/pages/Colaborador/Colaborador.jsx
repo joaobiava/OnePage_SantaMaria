@@ -3,6 +3,9 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, CircleUserRound } from 'lucide-react'
 import { useColaboradores } from '../../context/ColaboradoresContext'
 import { formatarData, formatarNota, tempoDeTrabalho } from '../../utils/formatarData'
+import AbaFeedbacks from './abas/AbaFeedbacks'
+import AbaPdi from './abas/AbaPdi'
+import AbaClima from './abas/AbaClima'
 import './Colaborador.css'
 
 const ABAS = [
@@ -70,13 +73,10 @@ export default function Colaborador() {
       </nav>
 
       {aba === 'resumo' && <Resumo colab={colab} />}
+      {aba === 'feedbacks' && <AbaFeedbacks idColaborador={colab.id} />}
+      {aba === 'pdi' && <AbaPdi idColaborador={colab.id} avaliacoes={colab.avaliacoes} />}
       {aba === 'desempenho' && <Desempenho avaliacoes={colab.avaliacoes} />}
-      {aba === 'pdi' && <Pdi avaliacoes={colab.avaliacoes} />}
-      {(aba === 'feedbacks' || aba === 'engajamento') && (
-        <section className="card">
-          <p className="sem-dados">Sem dados na planilha atual para esta aba.</p>
-        </section>
-      )}
+      {aba === 'engajamento' && <AbaClima />}
     </main>
   )
 }
@@ -211,28 +211,6 @@ function Desempenho({ avaliacoes }) {
           </>
         )}
       </section>
-    </div>
-  )
-}
-
-/* ================= PDI ================= */
-function Pdi({ avaliacoes }) {
-  const comPdi = avaliacoes.filter((a) => a.nineBox?.pdi)
-
-  return (
-    <div className="grade">
-      {comPdi.length === 0 ? (
-        <section className="card card--largo">
-          <p className="sem-dados">Nenhum PDI registrado para este colaborador.</p>
-        </section>
-      ) : (
-        comPdi.map((a) => (
-          <section key={a.idCiclo} className="card card--largo">
-            <h2>{a.ciclo}</h2>
-            <p className="texto-longo">{a.nineBox.pdi}</p>
-          </section>
-        ))
-      )}
     </div>
   )
 }
