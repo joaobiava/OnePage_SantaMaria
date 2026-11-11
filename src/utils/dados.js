@@ -22,8 +22,7 @@ function buscarJson(url) {
 
 export const carregarPdi = () => buscarJson(`${BASE}dados/pdi.json`)
 export const carregarClima = () => buscarJson(`${BASE}dados/clima.json`)
-export const carregarFeedbacks = (idColaborador) =>
-  buscarJson(`${BASE}dados/feedbacks/${idColaborador}.json`)
+export const carregarFeedbacks = (idColaborador) => buscarJson(`${BASE}dados/feedbacks/${idColaborador}.json`)
 
 // Executa `carregar()` quando `chave` muda e devolve { dados, carregando, erro }
 export function useDados(carregar, chave) {

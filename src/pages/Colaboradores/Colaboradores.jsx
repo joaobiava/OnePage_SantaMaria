@@ -3,15 +3,13 @@ import { Link } from 'react-router-dom'
 import { Search, ChevronRight } from 'lucide-react'
 import { useColaboradores } from '../../context/ColaboradoresContext'
 import './Colaboradores.css'
+import { formatarData } from '../../utils/formatarData'
 
 const POR_PAGINA = 50
 
 // "João" -> "joao"
 const normalizar = (t) =>
   t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-
-// "2022-03-09" -> "09/03/2022"
-const formatarData = (iso) => (iso ? iso.split('-').reverse().join('/') : '—')
 
 export default function Colaboradores() {
   const { colaboradores, carregando, erro } = useColaboradores()

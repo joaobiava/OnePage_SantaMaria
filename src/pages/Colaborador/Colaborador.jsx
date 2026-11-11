@@ -93,7 +93,6 @@ function Resumo({ colab }) {
           <dt>Líder atual</dt><dd>{colab.lider || '—'}</dd>
           <dt>Nível</dt><dd>{colab.nivel || '—'}</dd>
           <dt>E-mail</dt><dd>{colab.email || '—'}</dd>
-          <dt>Matrícula</dt><dd>{colab.matricula || '—'}</dd>
         </dl>
       </section>
 

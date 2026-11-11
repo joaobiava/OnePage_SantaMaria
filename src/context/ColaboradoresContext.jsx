@@ -1,6 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
-import { lerColaboradores } from '../utils/lerColaboradores'
-import arquivoUrl from '../../dados/avd.xlsx?url'
+import { carregarColaboradores } from '../services/colaboradoresService'
 
 const ColaboradoresContext = createContext()
 
@@ -12,28 +11,46 @@ export function ColaboradoresProvider({ children }) {
   useEffect(() => {
     let cancelado = false
 
-    fetch(arquivoUrl).then((r) => {
-        if (!r.ok) throw new Error('Não foi possível carregar a planilha.')
-        return r.arrayBuffer()
-      })
-      .then((buffer) => {
-        if (!cancelado) setColaboradores(lerColaboradores(buffer))
-      })
-      .catch((e) => {
-        if (!cancelado) setErro(e.message)
-      })
-      .finally(() => {
-        if (!cancelado) setCarregando(false)
-      })
+    async function carregar() {
+      try {
+        setCarregando(true)
+        setErro('')
 
-    return () => { cancelado = true }
+        const dados = await carregarColaboradores()
+
+        if (!cancelado) {
+          setColaboradores(dados)
+        }
+      } catch (e) {
+        if (!cancelado) {
+          setErro(e.message)
+        }
+      } finally {
+        if (!cancelado) {
+          setCarregando(false)
+        }
+      }
+    }
+
+    carregar()
+
+    return () => {
+      cancelado = true
+    }
   }, [])
 
   return (
-    <ColaboradoresContext.Provider value={{ colaboradores, carregando, erro }}>
+    <ColaboradoresContext.Provider
+      value={{
+        colaboradores,
+        carregando,
+        erro,
+      }}
+    >
       {children}
     </ColaboradoresContext.Provider>
   )
 }
 
-export const useColaboradores = () => useContext(ColaboradoresContext)
+export const useColaboradores = () =>
+  useContext(ColaboradoresContext)

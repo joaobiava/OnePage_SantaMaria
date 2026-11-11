@@ -14,7 +14,29 @@ const numero = (v) => {
   const n = Number(String(v ?? '').replace(',', '.'))
   return v == null || v === '' || !Number.isFinite(n) ? null : n
 }
-const data = (v) => (v == null ? '' : v instanceof Date ? v.toISOString().slice(0, 10) : texto(v).slice(0, 10))
+
+const data = (v) => {
+  if (v == null || v === '') 
+    return ''
+
+  // Caso já seja uma data
+  if (v instanceof Date) {
+    return v.toISOString().slice(0, 10)
+  }
+
+  // Caso seja uma data serial do Excel
+  if (typeof v === 'number') {
+    const dataExcel = new Date(
+      Math.round((v - 25569) * 86400 * 1000)
+    )
+
+    return dataExcel.toISOString().slice(0, 10)
+  }
+
+  // Outros formatos
+  return texto(v).slice(0, 10)
+}
+
 const pct = (v) => { const n = numero(v); return n == null ? null : Math.max(0, Math.min(100, n)) }
 
 function lerPlanilha(arquivo) {
@@ -196,7 +218,171 @@ function converterClima() {
   console.log(`  clima.json: ${pesquisas.length} pesquisas, ${planos.length} ações`)
 }
 
+// ================= AVALIAÇÃO DE DESEMPENHO =================
+
+function nota5(v) {
+  let n = numero(v)
+
+  if (n == null) return null
+
+  while (n > 5) {
+    n /= 10
+  }
+
+  return n
+}
+
+function percentualAvd(v) {
+  const n = numero(v)
+
+  if (n == null) return null
+
+  // Mantém o mesmo tratamento utilizado anteriormente
+  // no lerColaboradores.js
+  return n > 1000 ? n / 1e14 : n
+}
+
+function converterColaboradores() {
+  const ler = lerPlanilha('avd.xlsx')
+
+  const ciclos = {}
+
+  for (const c of ler('ciclo')) {
+    ciclos[String(c.id)] = {
+      nome: texto(c.nome),
+      inicio: data(c.data_inicio),
+      fim: data(c.data_fim),
+    }
+  }
+
+  // Competências
+  const competencias = {}
+
+  for (const l of ler('ciclo_colaborador_competencia')) {
+    const chave = `${l.id_ciclo}|${l.id_colaborador}`
+
+    ;(competencias[chave] ||= []).push({
+      nome: texto(l.nome_ciclo_competencia),
+      nota: nota5(l.nota_avaliacao),
+      notaFinal: nota5(l.nota_final),
+    })
+  }
+
+  // Avaliações recebidas
+  const recebidas = {}
+
+  for (const l of ler('ciclo_colaborador_avaliacao')) {
+    const chave =
+      `${l.id_ciclo}|${l.id_colaborador_avaliado}`
+
+    const tipos = (recebidas[chave] ||= {})
+    const tipo = texto(l.tipo_avaliador_nome)
+
+    tipos[tipo] = (tipos[tipo] ?? 0) + 1
+  }
+
+  // Nine Box
+  const nineBox = {}
+
+  for (const l of ler('ciclo_colaborador_nine_box')) {
+    const chave = texto(l.id_ciclo_colaborador)
+
+    if (!ehId(chave)) continue
+
+    nineBox[chave] = {
+      posicao: texto(l.nome_posicao_calibrado)
+        .replace('Contibuição', 'Contribuição'),
+      finalidade: texto(l.finalidade),
+      observacoes: texto(l.observacoes),
+      pdi: texto(l.informacoes_pdi),
+    }
+  }
+
+  // Colaboradores
+  const porColaborador = {}
+  const vistos = new Set()
+
+  for (const l of ler('ciclo_colaborador')) {
+    const idColaborador = String(l.id_colaborador)
+    const idCiclo = String(l.id_ciclo)
+
+    const chave = `${idCiclo}|${idColaborador}`
+
+    // Evita avaliações duplicadas
+    if (vistos.has(chave)) continue
+
+    vistos.add(chave)
+
+    const ciclo = ciclos[idCiclo] ?? {
+      nome: `Ciclo ${idCiclo}`,
+      inicio: '',
+      fim: '',
+    }
+
+    const colaborador =
+      (porColaborador[idColaborador] ||= {
+        id: idColaborador,
+        nome: texto(l.colaborador_nome),
+        email: texto(l.colaborador_email),
+        matricula: texto(l.colaborador_matricula),
+        ativo: texto(l.colaborador_status_atual) === 'A',
+        dataAdmissao: data(l.colaborador_data_admissao),
+        avaliacoes: [],
+      })
+
+    colaborador.avaliacoes.push({
+      idCiclo,
+      ciclo: ciclo.nome,
+      inicio: ciclo.inicio,
+      fim: ciclo.fim,
+
+      unidade: texto(l.unidade_nome),
+      area: texto(l.area_nome),
+      cargo: texto(l.cargo_nome),
+      nivel: texto(l.nivel_nome),
+      lider: texto(l.nome_lider_atual),
+
+      notaVertical: numero(l.nota_vertical_final),
+      notaHorizontal: numero(l.nota_horizontal_final),
+      notaFinal: numero(l.nota_final),
+
+      pctVertical: percentualAvd(l.percentual_vertical),
+      pctHorizontal: percentualAvd(l.percentual_horizontal),
+      pctFinal: percentualAvd(l.percentual_final),
+
+      competencias: competencias[chave] ?? [],
+      recebidas: recebidas[chave] ?? {},
+      nineBox: nineBox[String(l.id)] ?? null,
+    })
+  }
+
+  const colaboradores = Object.values(porColaborador)
+    .map((colaborador) => {
+      colaborador.avaliacoes.sort(
+        (a, b) => b.inicio.localeCompare(a.inicio)
+      )
+
+      const atual = colaborador.avaliacoes[0]
+
+      return {
+        ...colaborador,
+        unidade: atual?.unidade ?? '',
+        area: atual?.area ?? '',
+        cargo: atual?.cargo ?? '',
+        nivel: atual?.nivel ?? '',
+        lider: atual?.lider ?? '',
+      }
+    })
+    .sort((a, b) => a.nome.localeCompare(b.nome))
+
+  gravar('colaboradores.json', colaboradores)
+
+  console.log(`  colaboradores.json: ${colaboradores.length} colaboradores`)
+}
+
+converterColaboradores()
 converterPdi()
 converterFeedbacks()
 converterClima()
+
 console.log('Pronto.')
