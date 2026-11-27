@@ -72,7 +72,7 @@ export function ClimaView({ pesquisas, planos }) {
             <div className="nota">
               <span>Respostas favoráveis</span>
               <strong>{Math.round(pesquisa.favoravel)}%</strong>
-              <small>notas 4 e 5</small>
+              <small>/100</small>
             </div>
             <div className="nota">
               <span>Média geral</span>
