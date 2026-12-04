@@ -136,12 +136,6 @@ A estrutura principal do projeto está organizada da seguinte forma:
 ```text
 onePage_santaMaria/
 │
-├── public/
-│   └── dados/
-│       ├── clima.json
-│       ├── pdi.json
-│       └── feedbacks/
-│
 ├── src/
 │   ├── components/
 │   │   ├── Avisos/
